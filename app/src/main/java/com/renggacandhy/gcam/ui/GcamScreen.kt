@@ -157,12 +157,10 @@ fun GcamScreen() {
         GcamBottomBar(
             isCapturing = state.isCapturing,
             onShutterClick = {
-                if (!state.isCapturing) {
-                    state = state.copy(isCapturing = true)
-                    LaunchedEffect(Unit) { }
-                    // Timer is handled in the coroutine scope below.
-                }
-            },
+    if (!state.isCapturing) {
+        state = state.copy(isCapturing = true)
+    }
+},
             onCapture = {
                 controller.takePicture(
                     onSaved = {
