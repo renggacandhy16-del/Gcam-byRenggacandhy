@@ -24,7 +24,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.renggacandhy.gcam.camera.GcamCameraController
 import com.renggacandhy.gcam.model.*
 import com.renggacandhy.gcam.sensor.rememberGyroRollAngle
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 @Composable
