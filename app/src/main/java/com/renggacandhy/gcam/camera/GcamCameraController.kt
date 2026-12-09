@@ -93,13 +93,15 @@ class GcamCameraController(
                     )
                 }
 
-                val capture = captureBuilder.build().apply {
-                    flashMode = when (flashMode) {
-                        1 -> ImageCapture.FLASH_MODE_AUTO
-                        2 -> ImageCapture.FLASH_MODE_ON
-                        else -> ImageCapture.FLASH_MODE_OFF
-                    }
-                }
+                captureBuilder.setFlashMode(
+    when (flashMode) {
+        1 -> ImageCapture.FLASH_MODE_AUTO
+        2 -> ImageCapture.FLASH_MODE_ON
+        else -> ImageCapture.FLASH_MODE_OFF
+    }
+)
+
+val capture = captureBuilder.build()
 
                 cameraProvider.unbindAll()
                 camera = cameraProvider.bindToLifecycle(
